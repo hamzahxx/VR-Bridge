@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>PhoneVR Bridge</title>
+  <style>
+    :root { color-scheme: dark; font-family: ui-monospace, SFMono-Regular, Consolas, monospace; background: #0a1018; color: #d7e1ec; }
+    * { box-sizing: border-box; }
+    body { margin: 0; padding: 28px; background: radial-gradient(ellipse at 70% 0%, #14273a 0, #0a1018 55%); }
+    header { display:flex; justify-content:space-between; align-items:center; border-bottom:1px solid #293849; padding: 0 0 18px; margin-bottom:22px; }
+    h1 { font-size: 19px; letter-spacing: .12em; margin:0; color:#edf5ff; font-weight:650; }
+    .version { color:#71859b; font-size:12px; margin-top:7px; }
+    .state { display:flex; align-items:center; gap:9px; color:#aab8c7; font-size:12px; }
+    .dot { width:9px; height:9px; border-radius:50%; background:#536273; box-shadow:0 0 12px currentColor; }
+    .dot.on { background:#51e2a2; color:#51e2a2; }
+    main { display:grid; grid-template-columns:minmax(0, 1.65fr) minmax(280px, 1fr); gap:18px; max-width:1420px; margin:auto; }
+    .panel { background:rgba(17,27,39,.92); border:1px solid #263648; border-radius:10px; padding:17px; box-shadow:0 12px 32px #0003; }
+    .panel h2 { font-size:11px; color:#8ca3ba; letter-spacing:.14em; margin:0 0 15px; font-weight:600; }
+    .preview { position:relative; background:#05080c; border-radius:6px; overflow:hidden; min-height:260px; aspect-ratio:4/3; display:grid; place-items:center; }
+    canvas { width:100%; height:100%; object-fit:contain; }
+    #placeholder { position:absolute; color:#607286; font-size:13px; }
+    .stats { display:grid; grid-template-columns:repeat(3,1fr); gap:10px; margin-top:12px; }
+    .metric { padding:11px 12px; background:#0b141f; border:1px solid #203044; border-radius:7px; }
+    .metric span { display:block; font-size:10px; color:#7990a8; letter-spacing:.08em; }
+    .metric strong { display:block; color:#e4f0fc; font-size:19px; margin-top:5px; font-weight:600; }
+    .stack { display:grid; gap:18px; align-content:start; }
+    .connection-row { display:flex; justify-content:space-between; border-bottom:1px solid #223143; padding:9px 0; font-size:12px; }
+    .connection-row:last-child { border:0; padding-bottom:0; }
+    .connected { color:#51e2a2; } .disconnected { color:#77889a; }
+    .sensor { border-top:1px solid #223143; padding:12px 0; }
+    .sensor:first-of-type { border:0; padding-top:0; }
+    .sensor-title { display:flex; justify-content:space-between; color:#9cb0c4; font-size:11px; margin-bottom:8px; text-transform:uppercase; letter-spacing:.08em; }
+    pre { margin:0; color:#d5e0ec; white-space:pre-wrap; word-break:break-word; font-size:12px; line-height:1.55; }
+    .foot { color:#62768b; font-size:10px; margin-top:18px; }
+    .warning { max-width:1420px; margin:0 auto 16px; padding:12px 15px; border:1px solid #79562c; border-radius:8px; background:#332513; color:#f1c77f; font-size:12px; line-height:1.55; }
+    @media(max-width:850px) { body{padding:16px} main{grid-template-columns:1fr} .preview{min-height:180px} }
+  </style>
+</head>
+<body>
+  <header>
+    <div><h1>PHONEVR <span style="color:#61b8ff">/</span> BRIDGE</h1><div class="version">LOCAL STREAM MONITOR · PROTOCOL V1</div></div>
+    <div class="state"><i id="overall-dot" class="dot"></i><span id="overall-state">WAITING FOR DEVICE</span></div>
+  </header>
+  <div id="pairing-warning" class="warning" hidden>Receiver is running, but pairing is not configured. In PowerShell, set <code>$env:PHONEVR_PAIRING_TOKEN = "your-private-token"</code>, then restart the receiver; enter the same token in the iPhone app.</div>
+  <main>
+    <section class="panel">
+      <h2>CAMERA PREVIEW</h2>
+      <div class="preview"><canvas id="video" width="640" height="480"></canvas><span id="placeholder">Waiting for JPEG frames</span></div>
+      <div class="stats">
+        <div class="metric"><span>ACTUAL FPS</span><strong id="fps">0.0</strong></div>
+        <div class="metric"><span>FRAME DROPS</span><strong id="drops">0</strong></div>
+        <div class="metric"><span>NETWORK</span><strong id="throughput">0.000 Mb/s</strong></div>
+      </div>
+      <div class="foot" id="dimensions">No frame received · frames 0 · sequence —</div>
+    </section>
+    <div class="stack">
+      <section class="panel">
+        <h2>CONNECTIONS</h2>
+        <div class="connection-row"><span>CAMERA SOCKET</span><b id="camera-state" class="disconnected">DISCONNECTED</b></div>
+        <div class="connection-row"><span>IMU SOCKET</span><b id="imu-state" class="disconnected">DISCONNECTED</b></div>
+      </section>
+      <section class="panel">
+        <h2>SENSOR TELEMETRY</h2>
+        <div class="sensor"><div class="sensor-title"><span>Accelerometer</span><b id="accel-hz">0.0 Hz</b></div><pre id="accel-data">Waiting for samples</pre></div>
+        <div class="sensor"><div class="sensor-title"><span>Gyroscope</span><b id="gyro-hz">0.0 Hz</b></div><pre id="gyro-data">Waiting for samples</pre></div>
+        <div class="sensor"><div class="sensor-title"><span>Device motion</span><b id="motion-hz">0.0 Hz</b></div><pre id="motion-data">Waiting for samples</pre></div>
+      </section>
+    </div>
+  </main>
+<script>
+  const canvas = document.getElementById('video');
+  const context = canvas.getContext('2d');
+  let frameBusy = false;
+  async function refreshFrame() {
+    if (frameBusy) return;
+    frameBusy = true;
+    try {
+      const response = await fetch('/api/frame.jpg?t=' + Date.now(), { cache: 'no-store' });
+      if (response.ok && response.status !== 204) {
+        const bitmap = await createImageBitmap(await response.blob());
+        canvas.width = bitmap.width; canvas.height = bitmap.height;
+        context.drawImage(bitmap, 0, 0); bitmap.close();
+        document.getElementById('placeholder').hidden = true;
+      }
+    } catch (_) { /* A temporary network error is reflected in the status poll. */ }
+    finally { frameBusy = false; }
+  }
+  function vector(value, keys) {
+    if (!value) return 'Waiting for samples';
+    return keys.map(key => `${key.toUpperCase()} ${Number(value[key]).toFixed(4)}`).join('   ');
+  }
+  function setConnection(id, connected) {
+    const el = document.getElementById(id);
+    el.textContent = connected ? 'CONNECTED' : 'DISCONNECTED';
+    el.className = connected ? 'connected' : 'disconnected';
+  }
+  async function refreshStatus() {
+    try {
+      const response = await fetch('/api/status', { cache: 'no-store' });
+      const s = await response.json();
+      setConnection('camera-state', s.connections.camera);
+      setConnection('imu-state', s.connections.imu);
+      const live = s.connections.camera || s.connections.imu;
+      const pairingWarning = !s.pairing_configured;
+      document.getElementById('pairing-warning').hidden = !pairingWarning;
+      document.getElementById('overall-dot').className = 'dot' + (live ? ' on' : '');
+      document.getElementById('overall-state').textContent = pairingWarning ? 'PAIRING TOKEN REQUIRED' : (live ? 'DEVICE STREAMING' : 'WAITING FOR DEVICE');
+      document.getElementById('fps').textContent = s.camera.fps.toFixed(1);
+      document.getElementById('drops').textContent = s.camera.dropped_frames;
+      document.getElementById('throughput').textContent = s.network_mbps_5s.toFixed(3) + ' Mb/s';
+      document.getElementById('dimensions').textContent = `${s.camera.width} × ${s.camera.height} · frames ${s.camera.frames_received} · sequence ${s.camera.last_sequence ?? '—'} · out of order ${s.camera.out_of_order_frames}`;
+      const a = s.latest_samples.accelerometer;
+      const g = s.latest_samples.gyroscope;
+      const m = s.latest_samples.device_motion;
+      document.getElementById('accel-hz').textContent = s.sensor_hz.accelerometer.toFixed(1) + ' Hz';
+      document.getElementById('gyro-hz').textContent = s.sensor_hz.gyroscope.toFixed(1) + ' Hz';
+      document.getElementById('motion-hz').textContent = s.sensor_hz.device_motion.toFixed(1) + ' Hz';
+      document.getElementById('accel-data').textContent = a ? vector(a.acceleration_g, ['x','y','z']) + ' g' : 'Waiting for samples';
+      document.getElementById('gyro-data').textContent = g ? vector(g.rotation_rate_rad_s, ['x','y','z']) + ' rad/s' : 'Waiting for samples';
+      document.getElementById('motion-data').textContent = m ? 'gravity  ' + vector(m.gravity_g, ['x','y','z']) + ' g\nuser acc ' + vector(m.user_acceleration_g, ['x','y','z']) + ' g\nquat xyzw ' + vector(m.attitude_quaternion_xyzw, ['x','y','z','w']) : 'Waiting for samples';
+    } catch (_) {
+      document.getElementById('overall-state').textContent = 'RECEIVER UNAVAILABLE';
+      document.getElementById('overall-dot').className = 'dot';
+    }
+  }
+  setInterval(refreshFrame, 66);
+  setInterval(refreshStatus, 500);
+  refreshStatus(); refreshFrame();
+</script>
+</body>
+</html>

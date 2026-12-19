@@ -1,0 +1,102 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {};
+	objectVersion = 56;
+	objects = {
+/* Begin PBXBuildFile section */
+		A10000000000000000000001 /* PhoneVRBridgeApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = B10000000000000000000001 /* PhoneVRBridgeApp.swift */; };
+		A10000000000000000000002 /* ContentView.swift in Sources */ = {isa = PBXBuildFile; fileRef = B10000000000000000000002 /* ContentView.swift */; };
+		A10000000000000000000003 /* BridgeModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = B10000000000000000000003 /* BridgeModel.swift */; };
+		A10000000000000000000004 /* CameraStreamer.swift in Sources */ = {isa = PBXBuildFile; fileRef = B10000000000000000000004 /* CameraStreamer.swift */; };
+		A10000000000000000000005 /* MotionStreamer.swift in Sources */ = {isa = PBXBuildFile; fileRef = B10000000000000000000005 /* MotionStreamer.swift */; };
+		A10000000000000000000006 /* BridgeSocket.swift in Sources */ = {isa = PBXBuildFile; fileRef = B10000000000000000000006 /* BridgeSocket.swift */; };
+/* End PBXBuildFile section */
+/* Begin PBXFileReference section */
+		B10000000000000000000001 /* PhoneVRBridgeApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PhoneVRBridgeApp.swift; sourceTree = "<group>"; };
+		B10000000000000000000002 /* ContentView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ContentView.swift; sourceTree = "<group>"; };
+		B10000000000000000000003 /* BridgeModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BridgeModel.swift; sourceTree = "<group>"; };
+		B10000000000000000000004 /* CameraStreamer.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CameraStreamer.swift; sourceTree = "<group>"; };
+		B10000000000000000000005 /* MotionStreamer.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MotionStreamer.swift; sourceTree = "<group>"; };
+		B10000000000000000000006 /* BridgeSocket.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BridgeSocket.swift; sourceTree = "<group>"; };
+		B10000000000000000000007 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
+		B10000000000000000000008 /* PhoneVRBridge.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = PhoneVRBridge.app; sourceTree = BUILT_PRODUCTS_DIR; };
+/* End PBXFileReference section */
+/* Begin PBXFrameworksBuildPhase section */
+		C10000000000000000000001 /* Frameworks */ = {isa = PBXFrameworksBuildPhase; buildActionMask = 2147483647; files = (); runOnlyForDeploymentPostprocessing = 0; };
+/* End PBXFrameworksBuildPhase section */
+/* Begin PBXGroup section */
+		D10000000000000000000001 = {
+			isa = PBXGroup;
+			children = (D10000000000000000000002 /* PhoneVRBridge */, B10000000000000000000009 /* Products */);
+			sourceTree = "<group>";
+		};
+		B10000000000000000000009 /* Products */ = {isa = PBXGroup; children = (B10000000000000000000008 /* PhoneVRBridge.app */,); name = Products; sourceTree = "<group>"; };
+		D10000000000000000000002 /* PhoneVRBridge */ = {
+			isa = PBXGroup;
+			children = (B10000000000000000000001, B10000000000000000000002, B10000000000000000000003, B10000000000000000000004, B10000000000000000000005, B10000000000000000000006, B10000000000000000000007);
+			path = PhoneVRBridge;
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+/* Begin PBXNativeTarget section */
+		E10000000000000000000001 /* PhoneVRBridge */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = F10000000000000000000002;
+			buildPhases = (C10000000000000000000001, A10000000000000000000007,);
+			buildRules = ();
+			dependencies = ();
+			name = PhoneVRBridge;
+			productName = PhoneVRBridge;
+			productReference = B10000000000000000000008;
+			productType = "com.apple.product-type.application";
+		};
+/* End PBXNativeTarget section */
+/* Begin PBXProject section */
+		E10000000000000000000002 /* Project object */ = {
+			isa = PBXProject;
+			attributes = {BuildIndependentTargetsInParallel = 1; LastUpgradeCheck = 1600; TargetAttributes = {E10000000000000000000001 = {CreatedOnToolsVersion = 16.0; }; }; };
+			buildConfigurationList = F10000000000000000000001;
+			compatibilityVersion = "Xcode 14.0";
+			developmentRegion = en;
+			hasScannedForEncodings = 0;
+			knownRegions = (en, Base,);
+			mainGroup = D10000000000000000000001;
+			productRefGroup = B10000000000000000000009;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (E10000000000000000000001,);
+		};
+/* End PBXProject section */
+/* Begin PBXSourcesBuildPhase section */
+		A10000000000000000000007 /* Sources */ = {isa = PBXSourcesBuildPhase; buildActionMask = 2147483647; files = (A10000000000000000000001, A10000000000000000000002, A10000000000000000000003, A10000000000000000000004, A10000000000000000000005, A10000000000000000000006,); runOnlyForDeploymentPostprocessing = 0; };
+/* End PBXSourcesBuildPhase section */
+/* Begin XCBuildConfiguration section */
+		F10000000000000000000001 /* Project configs */ = {isa = XCConfigurationList; buildConfigurations = (F10000000000000000000001, F10000000000000000000002,); defaultConfigurationIsVisible = 0; defaultConfigurationName = Release; };
+		F10000000000000000000002 /* Target configs */ = {isa = XCConfigurationList; buildConfigurations = (F10000000000000000000003, F10000000000000000000004,); defaultConfigurationIsVisible = 0; defaultConfigurationName = Release; };
+		F10000000000000000000003 /* Debug target */ = {isa = XCBuildConfiguration; buildSettings = {
+				CODE_SIGN_STYLE = Automatic;
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = PhoneVRBridge/Info.plist;
+				IPHONEOS_DEPLOYMENT_TARGET = 16.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.phonevr.bridge;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
+				}; name = Debug; };
+		F10000000000000000000004 /* Release target */ = {isa = XCBuildConfiguration; buildSettings = {
+				CODE_SIGN_STYLE = Automatic;
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = PhoneVRBridge/Info.plist;
+				IPHONEOS_DEPLOYMENT_TARGET = 16.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.phonevr.bridge;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
+				}; name = Release; };
+/* End XCBuildConfiguration section */
+	};
+	rootObject = E10000000000000000000002;
+}

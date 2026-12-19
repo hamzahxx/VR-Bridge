@@ -1,0 +1,20 @@
+{
+  "version": 1,
+  "steps": [
+    {
+      "step": "move",
+      "passed": true,
+      "detail": "validated 100 timestamped samples; rolling rate 100.0 Hz (synthetic)"
+    },
+    {
+      "step": "act",
+      "passed": true,
+      "detail": "decoded a synthetic 640x480 JPEG and tracked frame sequence 0"
+    },
+    {
+      "step": "hud",
+      "passed": true,
+      "detail": "dashboard FPS/sensor panels and nonblank 1440x900 PNG verified"
+    }
+  ]
+}

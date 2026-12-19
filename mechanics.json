@@ -1,0 +1,24 @@
+{
+  "version": 1,
+  "values": [
+    {"name": "camera resolution", "group": "camera", "value": "640x480", "unit": "pixels", "source": "PhoneVR Bridge Phase 1 request"},
+    {"name": "camera target frame rate", "group": "camera", "value": 15, "unit": "frames/s", "source": "PhoneVR Bridge Phase 1 request"},
+    {"name": "default JPEG quality", "group": "camera", "value": 0.72, "unit": "ratio", "source": "ios/PhoneVRBridge/CameraStreamer.swift"},
+    {"name": "minimum JPEG quality", "group": "camera", "value": 0.3, "unit": "ratio", "source": "ios/PhoneVRBridge/CameraStreamer.swift"},
+    {"name": "maximum JPEG quality", "group": "camera", "value": 0.95, "unit": "ratio", "source": "ios/PhoneVRBridge/CameraStreamer.swift"},
+    {"name": "accelerometer update rate", "group": "sensors", "value": 100, "unit": "Hz", "source": "PhoneVR Bridge Phase 1 request"},
+    {"name": "gyroscope update rate", "group": "sensors", "value": 100, "unit": "Hz", "source": "PhoneVR Bridge Phase 1 request"},
+    {"name": "device motion update rate", "group": "sensors", "value": 60, "unit": "Hz", "source": "PhoneVR Bridge Phase 1 request"},
+    {"name": "protocol version", "group": "protocol", "value": 1, "source": "ios/PhoneVRBridge/CameraStreamer.swift and receiver.py"},
+    {"name": "receiver port", "group": "network", "value": 8765, "unit": "port", "source": "main.py and ios/PhoneVRBridge/BridgeModel.swift"},
+    {"name": "camera encodes or sends in flight", "group": "buffering", "value": 1, "unit": "frame", "source": "ios/PhoneVRBridge/CameraStreamer.swift"},
+    {"name": "pending IMU buffer capacity", "group": "buffering", "value": 256, "unit": "samples", "source": "ios/PhoneVRBridge/MotionStreamer.swift"},
+    {"name": "receiver rolling samples per sensor type", "group": "buffering", "value": 1200, "unit": "samples", "source": "receiver.py TelemetryHub"},
+    {"name": "sensor frequency window", "group": "monitoring", "value": 2.0, "unit": "seconds", "source": "receiver.py TelemetryHub.status"},
+    {"name": "network throughput window", "group": "monitoring", "value": 5.0, "unit": "seconds", "source": "receiver.py TelemetryHub.status"},
+    {"name": "maximum camera message size", "group": "validation", "value": 5242880, "unit": "bytes", "source": "receiver.py MAX_CAMERA_PACKET_BYTES"},
+    {"name": "maximum JPEG dimension", "group": "validation", "value": 4096, "unit": "pixels", "source": "receiver.py MAX_JPEG_DIMENSION"},
+    {"name": "socket reconnection delay", "group": "network", "value": 1, "unit": "seconds", "source": "ios/PhoneVRBridge/BridgeSocket.swift"},
+    {"name": "IMU position integration", "group": "sensors", "value": false, "source": "PhoneVR Bridge Phase 1 request"}
+  ]
+}
